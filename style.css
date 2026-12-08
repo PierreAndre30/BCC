@@ -1,157 +1,42 @@
-
 /* ============================================================
    SITE INTERNET : CAROLINE BECAMEL
    CONSEILLÈRE EN ORIENTATION SCOLAIRE
-
    FICHIER : style.css
 
-   VERSION :
-   - Photo ronde
-   - Cadrage corrigé vers le haut
-   - Couleurs douces et contrastées
+   CHARTE GRAPHIQUE :
+   - Bleu ardoise et nuances de bleu
+   - Couleurs originales des quatre formules
+   - Accessibilité visuelle renforcée
    - Police Verdana
-   - Adaptation ordinateur / tablette / téléphone
-
-   ============================================================
-
-   GUIDE DES COULEURS
-   ------------------
-
-   BLEU ARDOISE
-   #354F70
-   Titres, accents et fonds.
-
-   BLEU FONCÉ
-   #253B55
-   Liens et boutons au survol.
-
-   BLEU TRÈS CLAIR
-   #EDF1F5
-   Fonds de certaines sections.
-
-   VERT EUCALYPTUS
-   #668775
-   Éléments décoratifs.
-
-   VERT FONCÉ
-   #355543
-   Boutons et symboles.
-
-   VERT TRÈS CLAIR
-   #EDF2EE
-   Cercle autour de la photo.
-
-   GRIS DU TEXTE
-   #545454
-   Paragraphes et descriptions.
-
-   NOIR DES TITRES
-   #171717
-   Titres et textes importants.
-
-   BLANC
-   #FFFFFF
-   Cartes et textes sur fond foncé.
-
-   BLANC CASSÉ
-   #F7F8F6
-   Fonds de sections.
-
-   BORDURES
-   #DCE5DF
-   Séparations et contours.
-
-   FOCUS CLAVIER
-   #A64B00
-   Contour des éléments sélectionnés.
-
-
-   ============================================================
-
-   GUIDE DE L'ÉCRITURE
-   -------------------
-
-   POLICE :
-   Verdana, Geneva, sans-serif
-
-   TEXTE COURANT :
-   16px
-
-   INTERLIGNE :
-   1.65 minimum.
-
-   PARAGRAPHES :
-   1.75 à 1.85.
-
-   TITRES :
-   En gras.
-
-   ALIGNEMENT :
-   À gauche, jamais justifié.
-
-
-   ============================================================
-
-   PHOTO DE CAROLINE
-   -----------------
-
-   Forme : cercle parfait.
-
-   Taille maximale : 440px.
-
-   Cercle extérieur : vert eucalyptus clair.
-
-   Zoom supplémentaire : aucun.
-
-   Position de l'image :
-   centrée horizontalement,
-   alignée sur le haut de la photo.
-
-   IMPORTANT :
-   object-position: center top;
-
-   Ce réglage évite de centrer automatiquement
-   la découpe sur le milieu de la photo.
-
-   ============================================================
-
-   AFFICHAGE DES FORMULES
-   ----------------------
-
-   Ordinateur : 3 colonnes.
-
-   Tablette : 2 colonnes.
-
-   Téléphone : 1 colonne.
-
-   Atelier collectif :
-   masqué avec l'attribut HTML hidden.
-
+   - Interligne de 1.7
+   - Aucun texte justifié
+   - Photo ronde sans zoom supplémentaire
+   - Adaptation ordinateur, tablette et téléphone
+   - Atelier collectif masqué au lancement
    ============================================================ */
 
 
 /* ============================================================
-   1. VARIABLES
+   1. VARIABLES ET COULEURS
    ============================================================ */
 
 :root {
-    --sage: #668775;
-    --sage-pale: #EDF2EE;
-    --sage-dark: #355543;
-
     --blue: #354F70;
     --blue-dark: #253B55;
+    --blue-medium: #4C6788;
+    --blue-accent: #405C7E;
+    --blue-soft: #E8EEF5;
     --blue-pale: #EDF1F5;
 
     --text: #545454;
     --ink: #171717;
 
     --white: #FFFFFF;
-    --cream: #F7F8F6;
-    --line: #DCE5DF;
+    --cream: #F5F7FA;
+    --line: #8295AB;
 
-    --shadow: 0 18px 45px rgba(25, 40, 35, 0.09);
-    --focus: #A64B00;
+    --shadow: 0 18px 45px rgba(37, 59, 85, 0.09);
+    --focus: #253B55;
 }
 
 
@@ -172,15 +57,12 @@ html {
 
 body {
     margin: 0;
-
     font-family: Verdana, Geneva, sans-serif;
-    font-size: 16px;
+    font-size: 1rem;
     font-weight: 400;
-    line-height: 1.65;
-
+    line-height: 1.7;
     color: var(--text);
     background: var(--white);
-
     text-align: left;
     overflow-wrap: break-word;
 }
@@ -194,10 +76,13 @@ img {
 a {
     color: var(--blue);
     text-underline-offset: 3px;
+    text-decoration: underline;
 }
 
 a:hover {
     color: var(--blue-dark);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
 }
 
 button,
@@ -211,6 +96,8 @@ button {
     cursor: pointer;
 }
 
+/* Masquage des éléments non actifs */
+
 [hidden] {
     display: none !important;
 }
@@ -223,6 +110,7 @@ button {
 :focus-visible {
     outline: 3px solid var(--focus);
     outline-offset: 4px;
+    box-shadow: 0 0 0 4px var(--white);
 }
 
 .skip-link {
@@ -242,7 +130,7 @@ button {
     border: 2px solid var(--white);
     border-radius: 8px;
 
-    transform: translateY(-160%);
+    transform: translateY(calc(-100% - 24px));
 }
 
 .skip-link:focus {
@@ -303,7 +191,7 @@ em {
 }
 
 small {
-    font-size: 0.875rem;
+    font-size: 1rem;
 }
 
 
@@ -323,12 +211,11 @@ small {
 .section-label,
 .eyebrow {
     display: inline-block;
-
     margin-bottom: 20px;
 
-    color: var(--sage-dark);
+    color: var(--blue-accent);
 
-    font-size: 0.82rem;
+    font-size: 1rem;
     font-weight: 700;
     letter-spacing: 0.07em;
     line-height: 1.6;
@@ -400,7 +287,7 @@ small {
     height: 43px;
 
     color: var(--white);
-    background: var(--sage-dark);
+    background: var(--blue-accent);
 
     font-size: 1.3rem;
     border-radius: 50%;
@@ -422,7 +309,7 @@ small {
 .logo small {
     display: block;
     color: var(--text);
-    font-size: 0.72rem;
+    font-size: 1rem;
     line-height: 1.5;
 }
 
@@ -444,7 +331,7 @@ small {
 
     color: var(--ink);
 
-    font-size: 0.88rem;
+    font-size: 1rem;
     font-weight: 600;
 
     text-decoration: none;
@@ -467,7 +354,7 @@ small {
     padding: 12px 20px;
 
     color: var(--white);
-    background: var(--sage-dark);
+    background: var(--blue-accent);
 
     font-weight: 700;
     text-align: center;
@@ -479,12 +366,12 @@ small {
 .nav-menu > .nav-button.active {
     color: var(--white);
     background: var(--blue-dark);
-    text-decoration: none;
+    text-decoration: underline;
 }
 
 
 /* ============================================================
-   7. BOUTONS
+   7. BOUTONS ET EFFETS DE SURVOL
    ============================================================ */
 
 .button,
@@ -498,7 +385,7 @@ small {
 
     padding: 13px 24px;
 
-    font-size: 0.9rem;
+    font-size: 1rem;
     font-weight: 700;
     line-height: 1.5;
     text-align: center;
@@ -512,19 +399,20 @@ small {
         background-color 0.2s ease,
         color 0.2s ease,
         border-color 0.2s ease,
-        transform 0.2s ease;
+        text-decoration-color 0.2s ease;
 }
 
 .button:hover,
 .formula-button:hover {
-    transform: translateY(-2px);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
 }
 
 .button-primary,
 .formula-button {
     color: var(--white);
-    background: var(--sage-dark);
-    border-color: var(--sage-dark);
+    background: var(--blue-accent);
+    border-color: var(--blue-accent);
 }
 
 .button-primary:hover,
@@ -554,7 +442,7 @@ small {
 
 .button-light:hover {
     color: var(--white);
-    background: var(--sage-dark);
+    background: var(--blue-dark);
     border-color: var(--white);
 }
 
@@ -632,7 +520,7 @@ small {
     width: 370px;
     height: 370px;
 
-    background: var(--sage-pale);
+    background: var(--blue-soft);
 
     top: 50%;
     left: 50%;
@@ -644,7 +532,7 @@ small {
     width: 270px;
     height: 270px;
 
-    background: #DCE9E0;
+    background: #D4E0EE;
 
     top: 50%;
     left: 50%;
@@ -678,7 +566,7 @@ small {
     margin: 0 auto 22px;
 
     color: var(--white);
-    background: var(--sage-dark);
+    background: var(--blue-accent);
 
     border-radius: 50%;
     font-size: 1.7rem;
@@ -687,8 +575,8 @@ small {
 .card-small {
     margin-bottom: 14px;
 
-    color: var(--sage-dark);
-    font-size: 0.78rem;
+    color: var(--blue-accent);
+    font-size: 1rem;
     font-weight: 700;
     letter-spacing: 0.08em;
 }
@@ -710,14 +598,14 @@ small {
 
     margin: 0 auto 20px;
 
-    background: var(--sage);
+    background: var(--blue-medium);
     border-radius: 5px;
 }
 
 .card-bottom {
     margin-bottom: 0;
 
-    font-size: 0.75rem;
+    font-size: 1rem;
     line-height: 1.7;
 }
 
@@ -760,12 +648,12 @@ small {
 
 .floating-card strong {
     color: var(--ink);
-    font-size: 0.82rem;
+    font-size: 1rem;
 }
 
 .floating-card small {
     color: var(--text);
-    font-size: 0.72rem;
+    font-size: 1rem;
 }
 
 .floating-card-top {
@@ -785,7 +673,7 @@ small {
 
 .intro-band {
     padding: 30px 0;
-    background: var(--sage-dark);
+    background: var(--blue-accent);
 }
 
 .intro-band-content {
@@ -840,17 +728,17 @@ small {
     padding: 20px;
 }
 
-/* Cercle vert eucalyptus */
+/* Cercle décoratif bleu clair */
 
 .about-decoration {
     position: absolute;
     inset: 0;
 
-    background: var(--sage-pale);
+    background: var(--blue-soft);
     border-radius: 50%;
 }
 
-/* Masque rond */
+/* Masque rond de la photo */
 
 .about-placeholder {
     position: relative;
@@ -862,24 +750,11 @@ small {
 
     overflow: hidden;
 
-    background: #E6ECE8;
+    background: #E1E9F2;
     border-radius: 50%;
 }
 
-/* ============================================================
-   PHOTO : NOUVEAU CADRAGE
-
-   CORRECTION :
-
-   - Aucun zoom supplémentaire.
-   - Aucun translate vertical.
-   - Image alignée sur le haut.
-   - Le cercle reste parfaitement rond.
-
-   Le haut de l'image originale est prioritaire
-   lors du recadrage automatique.
-
-   ============================================================ */
+/* Photo sans zoom, cadrage vers le haut */
 
 .about-placeholder img {
     display: block;
@@ -888,11 +763,8 @@ small {
     height: 100%;
 
     object-fit: cover;
-
-    /* On conserve le haut de la photo */
     object-position: center top;
 
-    /* Aucun agrandissement supplémentaire */
     transform: none;
     translate: none;
 
@@ -928,7 +800,7 @@ small {
 }
 
 .about-badge span {
-    font-size: 0.8rem;
+    font-size: 1rem;
 }
 
 /* Texte de présentation */
@@ -954,7 +826,7 @@ small {
     padding: 17px 20px;
 
     background: var(--cream);
-    border-left: 4px solid var(--sage-dark);
+    border-left: 4px solid var(--blue-accent);
     border-radius: 8px;
 }
 
@@ -962,7 +834,7 @@ small {
     display: inline-block;
     margin-right: 12px;
 
-    color: var(--sage-dark);
+    color: var(--blue-accent);
     font-weight: 700;
 }
 
@@ -972,7 +844,7 @@ small {
 
 .about-values p {
     margin: 8px 0 0;
-    font-size: 0.9rem;
+    font-size: 1rem;
 }
 
 
@@ -1006,8 +878,8 @@ small {
 .audience-number {
     margin-bottom: 18px;
 
-    color: var(--sage-dark);
-    font-size: 0.85rem;
+    color: var(--blue-accent);
+    font-size: 1rem;
     font-weight: 700;
 }
 
@@ -1087,6 +959,8 @@ small {
     gap: 14px;
 
     min-width: 0;
+    min-height: 48px;
+
     padding: 15px 18px;
 
     color: var(--ink);
@@ -1096,9 +970,14 @@ small {
     border-radius: 12px;
 }
 
+a.contact-item {
+    text-decoration: underline;
+}
+
 a.contact-item:hover {
     color: var(--ink);
-    background: var(--sage-pale);
+    background: var(--blue-soft);
+    text-decoration-thickness: 2px;
 }
 
 .contact-icon {
@@ -1112,7 +991,7 @@ a.contact-item:hover {
     height: 42px;
 
     color: var(--white);
-    background: var(--sage-dark);
+    background: var(--blue-accent);
 
     border-radius: 50%;
     font-size: 1.2rem;
@@ -1134,12 +1013,17 @@ a.contact-item:hover {
 
 .contact-item strong {
     color: var(--ink);
-    font-size: 0.88rem;
+    font-size: 1rem;
 }
 
 .contact-details .button-light {
     align-self: flex-start;
     width: 100%;
+}
+
+.contact-box a:not(.contact-item):not(.button) {
+    color: var(--white);
+    text-decoration: underline;
 }
 
 
@@ -1186,6 +1070,8 @@ a.contact-item:hover {
 
 .footer-column a:hover {
     color: var(--blue-dark);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
 }
 
 .footer-column span {
@@ -1214,7 +1100,7 @@ a.contact-item:hover {
     max-width: 100%;
 
     color: var(--text);
-    text-decoration: none;
+    text-decoration: underline;
 
     border-radius: 10px;
 }
@@ -1222,6 +1108,7 @@ a.contact-item:hover {
 .footer-cosi-link:hover {
     color: var(--blue-dark);
     text-decoration: underline;
+    text-decoration-thickness: 2px;
 }
 
 .footer-cosi-mark {
@@ -1235,9 +1122,9 @@ a.contact-item:hover {
     height: 52px;
 
     color: var(--white);
-    background: var(--sage-dark);
+    background: var(--blue-accent);
 
-    font-size: 0.8rem;
+    font-size: 1rem;
     font-weight: 700;
     letter-spacing: 0.04em;
 
@@ -1252,12 +1139,12 @@ a.contact-item:hover {
 
 .footer-cosi-text strong {
     color: var(--ink);
-    font-size: 0.85rem;
+    font-size: 1rem;
 }
 
 .footer-cosi-text small {
     color: var(--text);
-    font-size: 0.72rem;
+    font-size: 1rem;
 }
 
 
@@ -1278,12 +1165,12 @@ a.contact-item:hover {
 }
 
 .footer-bottom span {
-    font-size: 0.8rem;
+    font-size: 1rem;
 }
 
 .footer-bottom a {
     color: var(--blue-dark);
-    font-size: 0.85rem;
+    font-size: 1rem;
 }
 
 
@@ -1303,13 +1190,13 @@ a.contact-item:hover {
     margin-bottom: 35px;
 
     color: var(--blue-dark);
-    font-size: 0.9rem;
+    font-size: 1rem;
     font-weight: 700;
     text-decoration: underline;
 }
 
 .back-link:hover {
-    color: var(--sage-dark);
+    color: var(--blue-accent);
 }
 
 .formules-hero .section-label {
@@ -1336,6 +1223,16 @@ a.contact-item:hover {
 
 /* ============================================================
    18. PAGE FORMULES : CARTES
+
+   IMPORTANT :
+   Les quatre couleurs originales sont conservées.
+
+   Bilan d'orientation : BLEU
+   Parcoursup : VERT
+   Intervention / Atelier : ROUGE
+   Atelier collectif : JAUNE OCRE
+
+   Les boutons restent bleus.
    ============================================================ */
 
 .formules-section {
@@ -1363,25 +1260,37 @@ a.contact-item:hover {
     box-shadow: var(--shadow);
 }
 
+/* FORMULE BLEUE */
+
 .formula-blue {
     border-top: 6px solid var(--blue);
 }
 
+/* FORMULE VERTE */
+
 .formula-green {
-    border-top: 6px solid var(--sage-dark);
+    border-top: 6px solid #355543;
 }
+
+/* FORMULE ROUGE */
 
 .formula-red {
     border-top: 6px solid #A65A55;
 }
 
+/* FORMULE JAUNE OCRE */
+
 .formula-yellow {
     border-top: 6px solid #A17B34;
 }
 
+/* Fond vert clair de la formule Parcoursup */
+
 .formula-card.popular {
-    background: var(--sage-pale);
+    background: #EDF2EE;
 }
+
+/* Numéros et symboles */
 
 .formula-top {
     display: flex;
@@ -1392,7 +1301,7 @@ a.contact-item:hover {
 }
 
 .formula-number {
-    color: var(--sage-dark);
+    color: var(--blue-accent);
     font-weight: 700;
 }
 
@@ -1412,7 +1321,7 @@ a.contact-item:hover {
 }
 
 .formula-green .formula-icon {
-    background: var(--sage-dark);
+    background: #355543;
 }
 
 .formula-red .formula-icon {
@@ -1422,6 +1331,8 @@ a.contact-item:hover {
 .formula-yellow .formula-icon {
     background: #806020;
 }
+
+/* Titres et descriptions */
 
 .formula-card h2 {
     margin-bottom: 18px;
@@ -1441,10 +1352,13 @@ a.contact-item:hover {
     background: var(--line);
 }
 
-.formula-card h3 {
+.formula-card h3,
+.formula-card h4 {
     margin-bottom: 15px;
     font-size: 1rem;
 }
+
+/* Liste des prestations */
 
 .formula-list {
     display: flex;
@@ -1462,16 +1376,18 @@ a.contact-item:hover {
     align-items: flex-start;
     gap: 10px;
 
-    font-size: 0.9rem;
+    font-size: 1rem;
     line-height: 1.7;
 }
 
 .formula-list li span {
     flex-shrink: 0;
 
-    color: var(--sage-dark);
+    color: var(--blue-accent);
     font-weight: 700;
 }
+
+/* Tarifs */
 
 .formula-price {
     margin-top: auto;
@@ -1483,6 +1399,8 @@ a.contact-item:hover {
     color: var(--blue-dark);
     font-size: 1.4rem;
 }
+
+/* Boutons des formules */
 
 .formula-button {
     width: 100%;
@@ -1502,14 +1420,14 @@ a.contact-item:hover {
     margin: 45px auto 0;
     padding: 22px 25px;
 
-    background: var(--sage-pale);
-    border-left: 4px solid var(--sage-dark);
+    background: var(--blue-soft);
+    border-left: 4px solid var(--blue-accent);
     border-radius: 10px;
 }
 
 .formula-note > span {
     flex-shrink: 0;
-    color: var(--sage-dark);
+    color: var(--blue-accent);
     font-size: 1.3rem;
 }
 
@@ -1620,8 +1538,8 @@ a.contact-item:hover {
     margin-top: 20px;
     padding: 18px 20px;
 
-    background: var(--sage-pale);
-    border-left: 4px solid var(--sage-dark);
+    background: var(--blue-soft);
+    border-left: 4px solid var(--blue-accent);
     border-radius: 8px;
 }
 
@@ -1649,7 +1567,36 @@ a.contact-item:hover {
 
 
 /* ============================================================
-   22. TABLETTES
+   22. LISIBILITÉ COMPLÉMENTAIRE
+   ============================================================ */
+
+.formula-card,
+.footer-grid > *,
+.contact-box > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   23. ACTIVATION FUTURE DE L'ATELIER COLLECTIF
+
+   Les quatre cartes seront côte à côte sur grand écran
+   uniquement lorsque l'atelier sera activé dans le HTML.
+   ============================================================ */
+
+@media (min-width: 1350px) {
+
+    .formules-grid:has(> .atelier-cache:not([hidden])),
+    .formules-grid:has(> .formula-yellow:not([hidden])) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ============================================================
+   24. TABLETTES
    ============================================================ */
 
 @media (max-width: 1000px) {
@@ -1670,7 +1617,7 @@ a.contact-item:hover {
     }
 
     .hero-text {
-        text-align: center;
+        text-align: left;
     }
 
     .hero-description {
@@ -1710,13 +1657,13 @@ a.contact-item:hover {
 
 
 /* ============================================================
-   23. MOBILES
+   25. MOBILES
    ============================================================ */
 
 @media (max-width: 760px) {
 
     .container {
-        width: min(100% - 30px, 1160px);
+        width: min(calc(100% - 30px), 1160px);
     }
 
     .section {
@@ -1734,7 +1681,7 @@ a.contact-item:hover {
     }
 
     .nav-menu > a {
-        font-size: 0.82rem;
+        font-size: 1rem;
     }
 
     .nav-menu > .nav-button {
@@ -1759,7 +1706,9 @@ a.contact-item:hover {
     }
 
     .hero-visual {
-        min-height: 380px;
+        flex-direction: column;
+        gap: 12px;
+        min-height: 0;
         padding: 30px 10px;
     }
 
@@ -1779,17 +1728,10 @@ a.contact-item:hover {
     }
 
     .floating-card {
+        position: relative;
+        inset: auto;
+        max-width: 100%;
         padding: 10px;
-    }
-
-    .floating-card-top {
-        top: 5px;
-        right: 0;
-    }
-
-    .floating-card-bottom {
-        bottom: 5px;
-        left: 0;
     }
 
     .intro-band-content {
@@ -1865,7 +1807,7 @@ a.contact-item:hover {
 
 
 /* ============================================================
-   24. PETITS MOBILES
+   26. PETITS MOBILES
    ============================================================ */
 
 @media (max-width: 440px) {
@@ -1883,12 +1825,9 @@ a.contact-item:hover {
         height: 38px;
     }
 
-    .logo strong {
-        font-size: 0.88rem;
-    }
-
+    .logo strong,
     .logo small {
-        font-size: 0.65rem;
+        font-size: 1rem;
     }
 
     .nav-menu {
@@ -1896,11 +1835,7 @@ a.contact-item:hover {
     }
 
     .nav-menu > a {
-        font-size: 0.78rem;
-    }
-
-    .hero-visual {
-        min-height: 350px;
+        font-size: 1rem;
     }
 
     .orientation-card {
@@ -1932,12 +1867,9 @@ a.contact-item:hover {
         height: 30px;
     }
 
-    .floating-card strong {
-        font-size: 0.7rem;
-    }
-
+    .floating-card strong,
     .floating-card small {
-        font-size: 0.65rem;
+        font-size: 1rem;
     }
 
     .contact-item {
@@ -1970,7 +1902,7 @@ a.contact-item:hover {
 
 
 /* ============================================================
-   25. TRÈS PETITS ÉCRANS
+   27. TRÈS PETITS ÉCRANS
    ============================================================ */
 
 @media (max-width: 350px) {
@@ -1994,9 +1926,12 @@ a.contact-item:hover {
         padding: 20px 0;
     }
 
-    .visual-circle,
-    .floating-card {
+    .visual-circle {
         display: none;
+    }
+
+    .floating-card {
+        display: flex;
     }
 
     .orientation-card {
@@ -2031,7 +1966,9 @@ a.contact-item:hover {
 
 
 /* ============================================================
-   26. RÉDUCTION DES ANIMATIONS
+   28. RÉDUCTION DES ANIMATIONS
+
+   Respect des préférences d'accessibilité de l'utilisateur.
    ============================================================ */
 
 @media (prefers-reduced-motion: reduce) {
@@ -2048,9 +1985,24 @@ a.contact-item:hover {
         transition-duration: 0.01ms !important;
     }
 
-    .button:hover,
-    .formula-button:hover {
-        transform: none;
+}
+
+
+/* ============================================================
+   29. MODE CONTRASTE ÉLEVÉ
+   ============================================================ */
+
+@media (forced-colors: active) {
+
+    :focus-visible {
+        outline: 3px solid Highlight;
+    }
+
+    .button,
+    .formula-button,
+    .nav-menu > .nav-button,
+    .contact-item {
+        border: 2px solid ButtonText;
     }
 
 }
@@ -2058,5 +2010,7 @@ a.contact-item:hover {
 
 /* ============================================================
    FIN DU FICHIER STYLE.CSS
+
    CAROLINE BECAMEL
+   CONSEILLÈRE EN ORIENTATION SCOLAIRE
    ============================================================ */
