@@ -1,36 +1,36 @@
 /* ============================================================
    SITE INTERNET : CAROLINE BECAMEL
    CONSEILLÈRE EN ORIENTATION SCOLAIRE
+
    FICHIER : style.css
 
-   CHARTE GRAPHIQUE :
-   - Bleu ardoise et nuances de bleu
-   - Couleurs originales des quatre formules
+   - Charte graphique bleue
+   - Logo officiel CB
+   - Logo officiel COSI cliquable
+   - Formules multicolores
    - Accessibilité visuelle renforcée
    - Police Verdana
-   - Interligne de 1.7
-   - Aucun texte justifié
-   - Photo ronde sans zoom supplémentaire
-   - Adaptation ordinateur, tablette et téléphone
-   - Atelier collectif masqué au lancement
+   - Adaptation à tous les écrans
    ============================================================ */
 
 
 /* ============================================================
    1. VARIABLES ET COULEURS
+
+   Toutes les couleurs principales du site sont regroupées ici
+   pour faciliter les futures modifications.
    ============================================================ */
 
 :root {
+    --blue-medium: #4C6788;
+    --blue-soft: #E8EEF5;
+    --blue-accent: #405C7E;
     --blue: #354F70;
     --blue-dark: #253B55;
-    --blue-medium: #4C6788;
-    --blue-accent: #405C7E;
-    --blue-soft: #E8EEF5;
     --blue-pale: #EDF1F5;
 
     --text: #545454;
     --ink: #171717;
-
     --white: #FFFFFF;
     --cream: #F5F7FA;
     --line: #8295AB;
@@ -42,6 +42,9 @@
 
 /* ============================================================
    2. RÉGLAGES GÉNÉRAUX
+
+   Police Verdana, interligne confortable et absence de
+   justification pour faciliter la lecture.
    ============================================================ */
 
 *,
@@ -96,7 +99,8 @@ button {
     cursor: pointer;
 }
 
-/* Masquage des éléments non actifs */
+/* Masquage des éléments non actifs,
+   notamment la quatrième formule. */
 
 [hidden] {
     display: none !important;
@@ -105,6 +109,9 @@ button {
 
 /* ============================================================
    3. ACCESSIBILITÉ
+
+   Mise en évidence des liens et boutons lors de la navigation
+   au clavier.
    ============================================================ */
 
 :focus-visible {
@@ -145,6 +152,8 @@ main:focus {
 
 /* ============================================================
    4. TYPOGRAPHIE
+
+   Titres lisibles, tailles adaptatives et textes contrastés.
    ============================================================ */
 
 h1,
@@ -197,6 +206,8 @@ small {
 
 /* ============================================================
    5. CONTENEURS ET SECTIONS
+
+   Gestion des largeurs et des espacements du site.
    ============================================================ */
 
 .container {
@@ -241,6 +252,15 @@ small {
 
 /* ============================================================
    6. HEADER ET NAVIGATION
+
+   Nouveau logo officiel CB à la place de l'étoile blanche.
+
+   Les dimensions originales sont conservées :
+   43 x 43 pixels sur ordinateur.
+   38 x 38 pixels sur petit téléphone.
+
+   Le logo ne sera ni déformé, ni découpé, ni entouré
+   d'un cercle bleu.
    ============================================================ */
 
 .header {
@@ -261,6 +281,8 @@ small {
     padding-block: 14px;
 }
 
+/* Ensemble du logo et du nom de Caroline */
+
 .logo {
     display: inline-flex;
     align-items: center;
@@ -276,22 +298,26 @@ small {
     color: var(--blue);
 }
 
-.logo-symbol {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+/* NOUVEAU LOGO OFFICIEL CB */
 
-    flex-shrink: 0;
+.logo-symbol {
+    display: block;
 
     width: 43px;
     height: 43px;
 
-    color: var(--white);
-    background: var(--blue-accent);
+    flex-shrink: 0;
 
-    font-size: 1.3rem;
-    border-radius: 50%;
+    object-fit: contain;
+    object-position: center;
+
+    background: transparent;
+    border-radius: 0;
+
+    padding: 0;
 }
+
+/* Nom et profession de Caroline */
 
 .logo > span:last-child {
     display: flex;
@@ -301,17 +327,23 @@ small {
 
 .logo strong {
     display: block;
+
     color: inherit;
+
     font-size: 1rem;
     line-height: 1.4;
 }
 
 .logo small {
     display: block;
+
     color: var(--text);
+
     font-size: 1rem;
     line-height: 1.5;
 }
+
+/* Menu principal */
 
 .nav-menu {
     display: flex;
@@ -345,10 +377,13 @@ small {
 
 .nav-menu > a[aria-current="page"]:not(.nav-button) {
     color: var(--blue-dark);
+
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 6px;
 }
+
+/* Bouton Mes formules */
 
 .nav-menu > .nav-button {
     padding: 12px 20px;
@@ -372,6 +407,10 @@ small {
 
 /* ============================================================
    7. BOUTONS ET EFFETS DE SURVOL
+
+   Les boutons changent de nuance de bleu au survol.
+   Le soulignement apporte un repère supplémentaire
+   indépendamment de la perception des couleurs.
    ============================================================ */
 
 .button,
@@ -408,6 +447,8 @@ small {
     text-decoration-thickness: 2px;
 }
 
+/* Boutons principaux */
+
 .button-primary,
 .formula-button {
     color: var(--white);
@@ -422,6 +463,8 @@ small {
     border-color: var(--blue-dark);
 }
 
+/* Boutons secondaires */
+
 .button-secondary {
     color: var(--blue-dark);
     background: var(--white);
@@ -433,6 +476,8 @@ small {
     background: var(--blue-dark);
     border-color: var(--blue-dark);
 }
+
+/* Boutons sur fond foncé */
 
 .button-light {
     color: var(--blue-dark);
@@ -449,6 +494,8 @@ small {
 
 /* ============================================================
    8. PAGE D'ACCUEIL
+
+   Présentation principale du site.
    ============================================================ */
 
 .hero {
@@ -497,6 +544,8 @@ small {
 
 /* ============================================================
    9. ILLUSTRATION DE LA PAGE D'ACCUEIL
+
+   Cercles décoratifs et cartes de présentation.
    ============================================================ */
 
 .hero-visual {
@@ -516,6 +565,8 @@ small {
     pointer-events: none;
 }
 
+/* Grand cercle */
+
 .circle-one {
     width: 370px;
     height: 370px;
@@ -527,6 +578,8 @@ small {
 
     transform: translate(-50%, -50%);
 }
+
+/* Petit cercle */
 
 .circle-two {
     width: 270px;
@@ -540,6 +593,8 @@ small {
     transform: translate(-50%, -50%);
 }
 
+/* Carte centrale */
+
 .orientation-card {
     position: relative;
     z-index: 2;
@@ -548,6 +603,7 @@ small {
     padding: 40px 30px;
 
     background: var(--white);
+
     border: 1px solid var(--line);
     border-radius: 22px;
 
@@ -576,6 +632,7 @@ small {
     margin-bottom: 14px;
 
     color: var(--blue-accent);
+
     font-size: 1rem;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -609,6 +666,8 @@ small {
     line-height: 1.7;
 }
 
+/* Petites cartes flottantes */
+
 .floating-card {
     position: absolute;
     z-index: 3;
@@ -620,6 +679,7 @@ small {
     padding: 12px 17px;
 
     background: var(--white);
+
     border: 1px solid var(--line);
     border-radius: 14px;
 
@@ -669,6 +729,8 @@ small {
 
 /* ============================================================
    10. BANDEAU
+
+   Bandeau bleu avec texte blanc contrasté.
    ============================================================ */
 
 .intro-band {
@@ -687,21 +749,27 @@ small {
     margin: 0;
 
     color: var(--white);
+
     font-size: 1.1rem;
     font-weight: 600;
     line-height: 1.7;
+
     text-align: center;
 }
 
 .intro-band span {
     flex-shrink: 0;
+
     color: var(--white);
     font-size: 1.6rem;
 }
 
 
 /* ============================================================
-   11. À PROPOS : PHOTO RONDE DE CAROLINE
+   11. À PROPOS ET PHOTO DE CAROLINE
+
+   Photo ronde avec cadrage original.
+   Aucun zoom supplémentaire.
    ============================================================ */
 
 .about-grid {
@@ -711,7 +779,7 @@ small {
     gap: 75px;
 }
 
-/* Conteneur extérieur */
+/* Conteneur de la photo */
 
 .about-image {
     position: relative;
@@ -728,7 +796,7 @@ small {
     padding: 20px;
 }
 
-/* Cercle décoratif bleu clair */
+/* Cercle décoratif */
 
 .about-decoration {
     position: absolute;
@@ -738,7 +806,7 @@ small {
     border-radius: 50%;
 }
 
-/* Masque rond de la photo */
+/* Masque rond */
 
 .about-placeholder {
     position: relative;
@@ -754,7 +822,7 @@ small {
     border-radius: 50%;
 }
 
-/* Photo sans zoom, cadrage vers le haut */
+/* Photo de Caroline */
 
 .about-placeholder img {
     display: block;
@@ -771,7 +839,7 @@ small {
     border-radius: 50%;
 }
 
-/* Badge décoratif */
+/* Badge de présentation */
 
 .about-badge {
     position: absolute;
@@ -783,6 +851,7 @@ small {
     padding: 16px 20px;
 
     background: var(--white);
+
     border: 1px solid var(--line);
     border-radius: 12px;
 
@@ -813,6 +882,8 @@ small {
     line-height: 1.85;
 }
 
+/* Valeurs et engagements */
+
 .about-values {
     display: grid;
     gap: 18px;
@@ -826,6 +897,7 @@ small {
     padding: 17px 20px;
 
     background: var(--cream);
+
     border-left: 4px solid var(--blue-accent);
     border-radius: 8px;
 }
@@ -850,6 +922,8 @@ small {
 
 /* ============================================================
    12. SECTION POUR QUI ?
+
+   Trois cartes distinctes sur ordinateur.
    ============================================================ */
 
 .audience-section {
@@ -869,6 +943,7 @@ small {
     padding: 34px 28px;
 
     background: var(--white);
+
     border: 1px solid var(--line);
     border-radius: 17px;
 
@@ -879,6 +954,7 @@ small {
     margin-bottom: 18px;
 
     color: var(--blue-accent);
+
     font-size: 1rem;
     font-weight: 700;
 }
@@ -912,6 +988,8 @@ small {
 
 /* ============================================================
    13. CONTACT
+
+   Encadré bleu et coordonnées facilement identifiables.
    ============================================================ */
 
 .contact-box {
@@ -946,10 +1024,13 @@ small {
     line-height: 1.85;
 }
 
+/* Coordonnées */
+
 .contact-details {
     display: flex;
     flex-direction: column;
     gap: 15px;
+
     min-width: 0;
 }
 
@@ -977,6 +1058,7 @@ a.contact-item {
 a.contact-item:hover {
     color: var(--ink);
     background: var(--blue-soft);
+
     text-decoration-thickness: 2px;
 }
 
@@ -1029,6 +1111,8 @@ a.contact-item:hover {
 
 /* ============================================================
    14. FOOTER
+
+   Pied de page, coordonnées et liens de navigation.
    ============================================================ */
 
 .footer {
@@ -1064,12 +1148,14 @@ a.contact-item:hover {
 
 .footer-column a {
     color: var(--text);
+
     text-decoration: underline;
     text-underline-offset: 3px;
 }
 
 .footer-column a:hover {
     color: var(--blue-dark);
+
     text-decoration: underline;
     text-decoration-thickness: 2px;
 }
@@ -1081,10 +1167,16 @@ a.contact-item:hover {
 
 /* ============================================================
    15. ASSOCIATION COSI
+
+   Logo officiel de l'association.
+   Le logo et le texte sont cliquables grâce au lien HTML.
+
+   Les couleurs et proportions originales sont conservées.
    ============================================================ */
 
 .footer-cosi {
     display: flex;
+    align-items: center;
     justify-content: center;
 
     padding: 25px 0;
@@ -1092,43 +1184,55 @@ a.contact-item:hover {
     border-top: 1px solid var(--line);
 }
 
+/* Lien vers le site COSI */
+
 .footer-cosi-link {
     display: inline-flex;
     align-items: center;
-    gap: 13px;
+    justify-content: center;
+    gap: 20px;
 
     max-width: 100%;
 
     color: var(--text);
+
     text-decoration: underline;
+    text-underline-offset: 3px;
 
     border-radius: 10px;
+
+    transition: color 0.2s ease;
 }
 
 .footer-cosi-link:hover {
     color: var(--blue-dark);
+
     text-decoration: underline;
     text-decoration-thickness: 2px;
 }
 
-.footer-cosi-mark {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+/* Logo officiel COSI */
+
+.footer-cosi-logo {
+    display: block;
+
+    width: 180px;
+    max-width: 35%;
+    height: auto;
 
     flex-shrink: 0;
 
-    width: 52px;
-    height: 52px;
+    object-fit: contain;
 
-    color: var(--white);
-    background: var(--blue-accent);
+    border-radius: 0;
+    background: transparent;
+}
 
-    font-size: 1rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
+/* Texte situé à droite du logo */
 
-    border-radius: 50%;
+.footer-cosi-text {
+    min-width: 0;
+    overflow-wrap: break-word;
 }
 
 .footer-cosi-text strong,
@@ -1147,9 +1251,16 @@ a.contact-item:hover {
     font-size: 1rem;
 }
 
+.footer-cosi-link:hover .footer-cosi-text strong,
+.footer-cosi-link:hover .footer-cosi-text small {
+    color: var(--blue-dark);
+}
+
 
 /* ============================================================
    16. BAS DE PAGE
+
+   Copyright et mentions légales.
    ============================================================ */
 
 .footer-bottom {
@@ -1176,6 +1287,8 @@ a.contact-item:hover {
 
 /* ============================================================
    17. PAGE FORMULES : EN-TÊTE
+
+   Titre et présentation des accompagnements.
    ============================================================ */
 
 .formules-hero {
@@ -1190,8 +1303,10 @@ a.contact-item:hover {
     margin-bottom: 35px;
 
     color: var(--blue-dark);
+
     font-size: 1rem;
     font-weight: 700;
+
     text-decoration: underline;
 }
 
@@ -1222,17 +1337,17 @@ a.contact-item:hover {
 
 
 /* ============================================================
-   18. PAGE FORMULES : CARTES
+   18. PAGE FORMULES : CARTES MULTICOLORES
 
-   IMPORTANT :
-   Les quatre couleurs originales sont conservées.
+   Les couleurs des formules restent inchangées.
 
    Bilan d'orientation : BLEU
    Parcoursup : VERT
    Intervention / Atelier : ROUGE
    Atelier collectif : JAUNE OCRE
 
-   Les boutons restent bleus.
+   Les titres, numéros et symboles permettent de distinguer
+   les formules sans dépendre uniquement des couleurs.
    ============================================================ */
 
 .formules-section {
@@ -1246,6 +1361,8 @@ a.contact-item:hover {
     gap: 24px;
 }
 
+/* Structure commune des cartes */
+
 .formula-card {
     display: flex;
     flex-direction: column;
@@ -1254,37 +1371,38 @@ a.contact-item:hover {
     padding: 30px 25px;
 
     background: var(--white);
+
     border: 2px solid var(--line);
     border-radius: 18px;
 
     box-shadow: var(--shadow);
 }
 
-/* FORMULE BLEUE */
+/* Formule bleue : bilan d'orientation */
 
 .formula-blue {
     border-top: 6px solid var(--blue);
 }
 
-/* FORMULE VERTE */
+/* Formule verte : Parcoursup */
 
 .formula-green {
     border-top: 6px solid #355543;
 }
 
-/* FORMULE ROUGE */
+/* Formule rouge : intervention / atelier */
 
 .formula-red {
     border-top: 6px solid #A65A55;
 }
 
-/* FORMULE JAUNE OCRE */
+/* Formule jaune : atelier collectif */
 
 .formula-yellow {
     border-top: 6px solid #A17B34;
 }
 
-/* Fond vert clair de la formule Parcoursup */
+/* Fond vert clair de Parcoursup */
 
 .formula-card.popular {
     background: #EDF2EE;
@@ -1349,6 +1467,7 @@ a.contact-item:hover {
 .formula-divider {
     height: 1px;
     margin-bottom: 22px;
+
     background: var(--line);
 }
 
@@ -1387,11 +1506,12 @@ a.contact-item:hover {
     font-weight: 700;
 }
 
-/* Tarifs */
+/* Tarifs alignés en bas des cartes */
 
 .formula-price {
     margin-top: auto;
     padding: 20px 0;
+
     border-top: 1px solid var(--line);
 }
 
@@ -1409,6 +1529,8 @@ a.contact-item:hover {
 
 /* ============================================================
    19. NOTE SOUS LES FORMULES
+
+   Informations complémentaires dans un encadré bleu clair.
    ============================================================ */
 
 .formula-note {
@@ -1421,12 +1543,14 @@ a.contact-item:hover {
     padding: 22px 25px;
 
     background: var(--blue-soft);
+
     border-left: 4px solid var(--blue-accent);
     border-radius: 10px;
 }
 
 .formula-note > span {
     flex-shrink: 0;
+
     color: var(--blue-accent);
     font-size: 1.3rem;
 }
@@ -1439,6 +1563,8 @@ a.contact-item:hover {
 
 /* ============================================================
    20. CONTACT FINAL DES FORMULES
+
+   Invitation à prendre contact avec Caroline.
    ============================================================ */
 
 .formula-cta {
@@ -1470,6 +1596,8 @@ a.contact-item:hover {
 
 /* ============================================================
    21. MENTIONS LÉGALES
+
+   Présentation claire et aérée des informations légales.
    ============================================================ */
 
 .legal-page {
@@ -1493,6 +1621,7 @@ a.contact-item:hover {
     padding: 45px;
 
     background: var(--white);
+
     border: 1px solid var(--line);
     border-radius: 18px;
 
@@ -1539,6 +1668,7 @@ a.contact-item:hover {
     padding: 18px 20px;
 
     background: var(--blue-soft);
+
     border-left: 4px solid var(--blue-accent);
     border-radius: 8px;
 }
@@ -1568,6 +1698,9 @@ a.contact-item:hover {
 
 /* ============================================================
    22. LISIBILITÉ COMPLÉMENTAIRE
+
+   Évite les débordements de texte lors du zoom ou sur
+   les écrans de petite taille.
    ============================================================ */
 
 .formula-card,
@@ -1581,8 +1714,11 @@ a.contact-item:hover {
 /* ============================================================
    23. ACTIVATION FUTURE DE L'ATELIER COLLECTIF
 
-   Les quatre cartes seront côte à côte sur grand écran
-   uniquement lorsque l'atelier sera activé dans le HTML.
+   La quatrième formule reste masquée tant que l'attribut
+   hidden est présent dans le HTML.
+
+   Lors de son activation, les quatre cartes seront affichées
+   côte à côte sur les grands écrans.
    ============================================================ */
 
 @media (min-width: 1350px) {
@@ -1596,7 +1732,9 @@ a.contact-item:hover {
 
 
 /* ============================================================
-   24. TABLETTES
+   24. ADAPTATION AUX TABLETTES
+
+   Écrans de 1000 pixels et moins.
    ============================================================ */
 
 @media (max-width: 1000px) {
@@ -1657,7 +1795,9 @@ a.contact-item:hover {
 
 
 /* ============================================================
-   25. MOBILES
+   25. ADAPTATION AUX TÉLÉPHONES
+
+   Écrans de 760 pixels et moins.
    ============================================================ */
 
 @media (max-width: 760px) {
@@ -1708,6 +1848,7 @@ a.contact-item:hover {
     .hero-visual {
         flex-direction: column;
         gap: 12px;
+
         min-height: 0;
         padding: 30px 10px;
     }
@@ -1730,6 +1871,7 @@ a.contact-item:hover {
     .floating-card {
         position: relative;
         inset: auto;
+
         max-width: 100%;
         padding: 10px;
     }
@@ -1750,6 +1892,7 @@ a.contact-item:hover {
     .about-badge {
         right: 0;
         bottom: 5px;
+
         padding: 12px 15px;
     }
 
@@ -1807,7 +1950,38 @@ a.contact-item:hover {
 
 
 /* ============================================================
-   26. PETITS MOBILES
+   26. LOGO COSI SUR TÉLÉPHONE
+
+   Le logo est placé au-dessus du texte pour faciliter
+   la lecture sur les petits écrans.
+   ============================================================ */
+
+@media (max-width: 600px) {
+
+    .footer-cosi-link {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .footer-cosi-logo {
+        width: 160px;
+        max-width: 100%;
+    }
+
+    .footer-cosi-text {
+        width: 100%;
+    }
+
+}
+
+
+/* ============================================================
+   27. PETITS TÉLÉPHONES
+
+   Écrans de 440 pixels et moins.
+   Le logo CB conserve les dimensions de l'ancien symbole.
    ============================================================ */
 
 @media (max-width: 440px) {
@@ -1819,6 +1993,8 @@ a.contact-item:hover {
     .logo {
         gap: 8px;
     }
+
+    /* Logo officiel CB sur petit téléphone */
 
     .logo-symbol {
         width: 38px;
@@ -1881,10 +2057,6 @@ a.contact-item:hover {
         height: 36px;
     }
 
-    .footer-cosi-link {
-        align-items: flex-start;
-    }
-
     .legal-content {
         padding: 20px;
     }
@@ -1902,7 +2074,9 @@ a.contact-item:hover {
 
 
 /* ============================================================
-   27. TRÈS PETITS ÉCRANS
+   28. TRÈS PETITS ÉCRANS
+
+   Écrans de 350 pixels et moins.
    ============================================================ */
 
 @media (max-width: 350px) {
@@ -1966,9 +2140,10 @@ a.contact-item:hover {
 
 
 /* ============================================================
-   28. RÉDUCTION DES ANIMATIONS
+   29. ACCESSIBILITÉ : RÉDUCTION DES ANIMATIONS
 
-   Respect des préférences d'accessibilité de l'utilisateur.
+   Respect des préférences système des personnes sensibles
+   aux animations et aux mouvements.
    ============================================================ */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1989,7 +2164,9 @@ a.contact-item:hover {
 
 
 /* ============================================================
-   29. MODE CONTRASTE ÉLEVÉ
+   30. ACCESSIBILITÉ : CONTRASTE ÉLEVÉ
+
+   Adaptation aux modes de contraste forcé du système.
    ============================================================ */
 
 @media (forced-colors: active) {
@@ -2013,4 +2190,10 @@ a.contact-item:hover {
 
    CAROLINE BECAMEL
    CONSEILLÈRE EN ORIENTATION SCOLAIRE
+
+   Logo officiel CB
+   Logo officiel COSI
+   Charte graphique bleue
+   Accessibilité visuelle
+   Site responsive
    ============================================================ */
